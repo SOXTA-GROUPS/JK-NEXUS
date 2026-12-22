@@ -1,0 +1,24 @@
+✔ JK NEXUS entry script renders 25 tiles, title, and no remote asset references (8.988969ms)
+✔ JK NEXUS blocked direction, map tile and dpad events (5.000751ms)
+✔ JK NEXUS actual UI events complete all relays, recharge and win (14.271986ms)
+✔ JK NEXUS incorrect answer penalty, loss and reset events (12.191777ms)
+✔ JK NEXUS exit locked without relays (6.597697ms)
+✔ JK NEXUS relay completion and recharge cannot repeat (7.961837ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 408.235112
+
+Test environment note:
+The six passing tests above execute the real inline index.html script and its
+UI event handlers using a minimal Node DOM harness. They do not render CSS.
+A Playwright launch was attempted using /usr/bin/chromium, but the executable
+wrapper reported /usr/lib/chromium/chromium: not found. Therefore no real
+browser layout, device emulation, or visual result was verified here.
+The optional browser test suite is included for a functional Chromium environment.
+
+Node version: v24.24.0

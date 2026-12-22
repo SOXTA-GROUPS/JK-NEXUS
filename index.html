@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JK NEXUS · Signal Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#070c14;--panel:#101a27;--text:#f3f9fd;--muted:#afc6d3;--cyan:#75e1e8;--gold:#ffd083;--line:#294352}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 5%,#193b48 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:1040px;margin:auto;padding:24px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}
+h1{font-size:clamp(2rem,5vw,3.75rem);letter-spacing:.14em;line-height:1.03;margin:0;color:var(--cyan);font-weight:900}
+h2{font-size:1.15rem;margin:0 0 10px}
+p{margin:0 0 12px}
+small,.muted{color:var(--muted)}
+.eyebrow{text-transform:uppercase;font-size:.8rem;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.hero{padding:16px;background:#101b28b0;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.brand-mark{width:72px;height:72px;flex:none;border-radius:50%;border:2px solid var(--cyan);display:grid;place-content:center;background:repeating-radial-gradient(circle,#122633 0 8px,#0b141e 9px 11px);box-shadow:0 0 28px #75e1e845}
+.brand-mark:before{content:"✦";font-size:34px;color:var(--cyan)}
+.layout{display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(250px,.9fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#09141e;border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat strong{display:block;font-size:1.25rem;color:var(--cyan)}
+progress{accent-color:var(--cyan);width:100%;height:.65rem}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+button{font:inherit;font-weight:700;color:var(--text);background:#182c3d;border:1px solid #416176;border-radius:9px;padding:9px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:hover:not(:disabled){background:#24465b}
+button:disabled{cursor:default}
+.tile{aspect-ratio:1;position:relative;font-size:clamp(.96rem,4vw,1.35rem);padding:4px;min-width:0;border-style:dashed;color:#bbd8e5}
+.tile.visited{background:#123947;border-style:solid}
+.tile.wall{background:repeating-linear-gradient(135deg,#111b26 0 7px,#20303b 8px 12px);color:#8294a0;border-style:solid}
+.tile.station{border-color:var(--cyan);color:var(--cyan)}
+.tile.done{border-color:#9cf6a0;color:#9cf6a0}
+.tile.player{background:#8ee6ed;color:#07121a;box-shadow:inset 0 0 0 2px #06151f,0 0 12px #75e1e850;border-style:solid;border-color:white}
+.tile.player:after{content:"●";position:absolute;top:2px;right:4px;font-size:.6rem;color:#07121a}
+.tile:disabled:not(.wall){opacity:.73}
+.tile.player:disabled{opacity:1}
+.legend{font-size:.84rem;color:var(--muted)}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:250px;margin:12px auto 0}
+.dpad button{min-height:44px;font-size:1.1rem}
+.up{grid-column:2}.left{grid-column:1}.down{grid-column:2}.right{grid-column:3}
+.stack{display:flex;flex-direction:column;gap:16px}
+.message{min-height:3.2rem;color:var(--gold);border-left:3px solid var(--gold);padding:8px 12px;background:#231e19;border-radius:0 8px 8px 0}
+.choices{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+#charge{background:#123b3c;color:#aef6e9;width:100%;margin-top:10px}
+#reset{width:100%;margin-top:12px;background:transparent}
+#log{padding-left:20px;margin:0;font-size:.88rem;color:var(--muted)}
+#log li{margin:5px 0}
+footer{margin-top:18px;text-align:center}
+@media(max-width:720px){main{padding:14px 12px 24px}.layout{grid-template-columns:1fr}.brand-mark{width:58px;height:58px}.panel{padding:12px}.hero{padding:12px}.grid{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">SOXTA GROUPS R&D · Mission 01</div><h1>JK NEXUS</h1><span class="muted">The lost signal laboratory</span></div><div class="brand-mark" aria-hidden="true"></div></header>
+<section class="hero"><h2>Restore the relay. Make it home.</h2><p>A silent research station holds three dormant signal relays. Explore the station, decode each terminal, then reach the extraction gate. Every successful move costs one energy; an incorrect answer costs two. One recharge cell is available. Walls are impassable.</p><small>Keyboard: arrow keys or W/A/S/D. Touch: directional controls or adjacent map tiles.</small></section>
+<div class="layout">
+<section class="panel" aria-label="Exploration map">
+<div class="stats">
+<div class="stat"><small>Energy reserve</small><strong id="energy">16 / 22</strong><progress id="meter" max="22" value="16" aria-label="Energy reserve"></progress></div>
+<div class="stat"><small>Relays restored</small><strong id="relays">0 / 3</strong><span id="phase">Exploring</span></div>
+</div>
+<h2>Station map</h2>
+<div id="map" class="grid" aria-label="Five by five station map"></div>
+<p class="legend">S · docking bay &nbsp; A/B/D · relays &nbsp; C · recharge &nbsp; E · exit &nbsp; # · wall &nbsp; ● · you</p>
+<div class="dpad" aria-label="Movement controls">
+<button class="up" data-move="-1,0" aria-label="Move up">↑</button>
+<button class="left" data-move="0,-1" aria-label="Move left">←</button>
+<button class="down" data-move="1,0" aria-label="Move down">↓</button>
+<button class="right" data-move="0,1" aria-label="Move right">→</button>
+</div>
+</section>
+<div class="stack">
+<section class="panel"><h2>Mission status</h2><p id="message" class="message" role="status" aria-live="polite">Mission initialized.</p><h2 id="room">Docking bay</h2><p id="description">The station is silent.</p><div id="puzzle"></div><button id="charge" hidden>Use recharge cell (+10 energy)</button><button id="reset">Restart mission</button></section>
+<section class="panel"><h2>Exploration log</h2><ol id="log" aria-label="Recent mission events"></ol></section>
+</div>
+</div>
+<footer><small>SOXTA GROUPS · AI-assisted original offline game prototype · No personal data collected</small></footer>
+</main>
+<script>
+"use strict";
+const MAP = ["S.#A.","#.#.#","..C.B",".#.#.","D...E"];
+const PUZZLES = {
+  A:{name:"Relay A · Resonance chamber",clue:"The station doubled each signal pulse: 2, 4, 8, 16. Choose the next pulse.",choices:["24","30","32"],answer:2},
+  B:{name:"Relay B · Archive chamber",clue:"The archive stores the values 3, 5 and 7. Its checksum is the sum of all three values.",choices:["15","17","21"],answer:0},
+  D:{name:"Relay D · Prism chamber",clue:"The sequence repeats in this order: amber, cyan, violet. After amber, cyan, violet, amber… what comes next?",choices:["Violet","Cyan","Amber"],answer:1}
+};
+const TILE_NAMES = {S:"Docking bay",A:"Resonance chamber",B:"Archive chamber",D:"Prism chamber",C:"Recharge cell",E:"Extraction gate",".":"Passage","#":"Wall"};
+const DESCRIPTIONS = {S:"Your landing craft waits at the docking bay. Find the three relay chambers.",A:"A faint pulse echoes through the chamber.",B:"A dusty archive monitor flickers to life.",D:"A fractured prism projects a repeating color pattern.",C:"A single reserve cell remains. Use it when you need energy.",E:"The gate will open only after all three relays are restored.",".":"The corridor hums with distant machinery."};
+function newGame(){
+  return {row:0,col:0,energy:16,restored:[],charged:false,phase:"playing",visited:["0,0"],message:"Mission initialized. Explore the station.",log:["Docking bay reached."]};
+}
+function note(state,message){
+  state.message=message;state.log=[message,...state.log].slice(0,6);
+}
+function finish(state){
+  if(state.row===4 && state.col===4 && state.restored.length===3){
+    state.phase="won";note(state,"MISSION COMPLETE · All relays active. You reached extraction!");return;
+  }
+  if(state.energy<=0){state.phase="lost";note(state,"ENERGY DEPLETED · Mission ended. Restart to try another route.");}
+}
+function move(state,dr,dc){
+  if(state.phase!=="playing")return false;
+  if(!Number.isInteger(dr)||!Number.isInteger(dc)||Math.abs(dr)+Math.abs(dc)!==1)return false;
+  const r=state.row+dr,c=state.col+dc;
+  if(r<0||c<0||r>=5||c>=5||MAP[r][c]==="#"){note(state,"Path blocked. No energy spent.");return false;}
+  state.row=r;state.col=c;state.energy--;
+  const pos=r+","+c;if(!state.visited.includes(pos))state.visited.push(pos);
+  note(state,MAP[r][c]==="E"&&state.restored.length<3?"Extraction locked. Restore all three relays.":"Moved to "+TILE_NAMES[MAP[r][c]]+".");
+  finish(state);return true;
+}
+function solve(state,index){
+  if(state.phase!=="playing"||!Number.isInteger(index))return false;
+  const key=MAP[state.row][state.col], puzzle=PUZZLES[key];
+  if(!puzzle||state.restored.includes(key)||index<0||index>=puzzle.choices.length)return false;
+  if(index!==puzzle.answer){state.energy=Math.max(0,state.energy-2);note(state,"Incorrect decoding. Two energy lost.");finish(state);return false;}
+  state.restored.push(key);note(state,"Relay "+key+" restored. Keep exploring.");return true;
+}
+function charge(state){
+  if(state.phase!=="playing"||MAP[state.row][state.col]!=="C"||state.charged)return false;
+  state.energy=Math.min(22,state.energy+10);state.charged=true;note(state,"Reserve cell activated. Energy replenished.");return true;
+}
+let state=newGame();
+const byId=id=>document.getElementById(id);
+const map=byId("map");
+function render(){
+  byId("energy").textContent=state.energy+" / 22";
+  byId("meter").value=state.energy;
+  byId("relays").textContent=state.restored.length+" / 3";
+  byId("phase").textContent={playing:"Exploring",won:"Mission complete",lost:"Mission ended"}[state.phase];
+  byId("message").textContent=state.message;
+  const current=MAP[state.row][state.col];
+  byId("room").textContent=TILE_NAMES[current];
+  byId("description").textContent=DESCRIPTIONS[current];
+  map.replaceChildren();
+  MAP.forEach((line,r)=>[...line].forEach((tile,c)=>{
+    const b=document.createElement("button");b.type="button";b.className="tile";
+    const isPlayer=r===state.row&&c===state.col;
+    if(tile==="#")b.classList.add("wall");else if(tile!==".")b.classList.add("station");
+    if(state.visited.includes(r+","+c))b.classList.add("visited");
+    if(state.restored.includes(tile)||(tile==="C"&&state.charged))b.classList.add("done");
+    if(isPlayer)b.classList.add("player");
+    b.textContent=tile;
+    b.setAttribute("aria-label","Row "+(r+1)+", column "+(c+1)+": "+TILE_NAMES[tile]+(isPlayer?", your location":""));
+    b.disabled=state.phase!=="playing"||tile==="#"||Math.abs(r-state.row)+Math.abs(c-state.col)!==1;
+    b.addEventListener("click",()=>{move(state,r-state.row,c-state.col);render();byId("message").focus({preventScroll:true});});
+    map.append(b);
+  }));
+  const puzzle=byId("puzzle");puzzle.replaceChildren();
+  if(PUZZLES[current]&&!state.restored.includes(current)&&state.phase==="playing"){
+    const clue=document.createElement("p");clue.textContent=PUZZLES[current].clue;puzzle.append(clue);
+    const choices=document.createElement("div");choices.className="choices";
+    PUZZLES[current].choices.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.textContent=answer;b.addEventListener("click",()=>{solve(state,i);render();byId("message").focus({preventScroll:true});});choices.append(b);});
+    puzzle.append(choices);
+  }else if(state.restored.includes(current)){puzzle.textContent="Relay restored.";}
+  byId("charge").hidden=current!=="C"||state.charged||state.phase!=="playing";
+  byId("charge").disabled=byId("charge").hidden;
+  document.querySelectorAll("[data-move]").forEach(b=>b.disabled=state.phase!=="playing");
+  const log=byId("log");log.replaceChildren();
+  state.log.forEach(entry=>{const li=document.createElement("li");li.textContent=entry;log.append(li);});
+}
+byId("message").tabIndex=-1;
+document.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click",()=>{const [dr,dc]=b.dataset.move.split(",").map(Number);move(state,dr,dc);render();}));
+byId("charge").addEventListener("click",()=>{charge(state);render();byId("message").focus({preventScroll:true});});
+byId("reset").addEventListener("click",()=>{state=newGame();render();});
+document.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const directions={ArrowUp:[-1,0],w:[-1,0],ArrowDown:[1,0],s:[1,0],ArrowLeft:[0,-1],a:[0,-1],ArrowRight:[0,1],d:[0,1]};
+  const direction=directions[event.key];
+  if(direction&&state.phase==="playing"){event.preventDefault();move(state,...direction);render();}
+});
+render();
+</script>
+</body>
+</html>
